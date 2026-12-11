@@ -100,6 +100,22 @@ async function main() {
     }
   }
 
+  steps.push(later("english fallback reads naturally", async () => {
+    const result = await directUgc({
+      sector: "External client",
+      brand: "Northwind Coffee",
+      product: "A cold brew",
+      audience: "Young professionals who love coffee",
+      language: "English",
+    }, {});
+    const text = joined(result.body);
+    assert.equal(/If you are Young/i.test(text), false, text);
+    assert.equal(/works in External/i.test(text), false, text);
+    assert.equal(text.includes("External client"), false, text);
+    assert.ok(text.includes("for young professionals who love coffee"), text);
+    assert.ok(text.includes("A cold brew."));
+  }));
+
   steps.push(later("dubai input is scrubbed", async () => {
     const prepared = prepareInput({
       sector: "BrandLinker Dubai",
@@ -335,6 +351,11 @@ async function main() {
     ].forEach((needle) => assert.ok(ugc.includes(needle), needle));
     assert.ok(client.includes("/api/ugc-director"));
     assert.ok(client.includes("/api/ugc-brief"));
+    assert.ok(ugc.includes('placeholder="Email or WhatsApp number"'));
+    assert.equal(ugc.includes("you@brand.com or your WhatsApp number"), false);
+    ["-webkit-appearance: none", "appearance: none", "color-scheme: dark", "-webkit-text-fill-color: #f8fafc", "background-color: #080d19"].forEach((needle) => {
+      assert.ok(css.includes(needle), needle);
+    });
     assert.equal(ugc.includes("tel:"), false);
     assert.equal(ugc.includes("wa.me"), false);
     assert.equal(ugc.includes("process.env"), false);
