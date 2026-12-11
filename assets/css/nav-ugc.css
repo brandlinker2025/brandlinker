@@ -1,0 +1,7 @@
+/* Keeps the new UGC item out of the desktop bar only when five links would crowd it.
+   Existing link styles are unchanged. The mobile drawer and footer still show UGC. */
+@media (max-width: 1040px) {
+  .nav-links .nav-ugc {
+    display: none;
+  }
+}
